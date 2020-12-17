@@ -2,24 +2,24 @@
 Instructions for running BenchmarkSQL on PostgreSQL
 ---------------------------------------------------
 
-0. Requirements
+# 0. Requirements
 
     Use of JDK7 is required.
 
 
-1. Create the benchmarksql user and a database
+# 1. Create the benchmarksql user and a database
 
     As Unix user postgres use the psql shell to connect to the postgres
     database and issue the CREATE USER and CREATE DATABASE commands.
 
-    [postgres#localhost ~] $ psql postgres
-    psql (9.5.2)
-    Type "help" for help.
+    `[postgres#localhost ~] $ psql postgres`
+    `psql (9.5.2)`
+    `Type "help" for help.`
 
-    postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';
-    postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;
-    postgres=# \q
-    [postgres#localhost ~] $
+    `postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';`
+    `postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;`
+    `postgres=# \q`
+    `[postgres#localhost ~] $`
 
 2. Compile the BenchmarkSQL source code (or use precompiled version in release : https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar) 
 
