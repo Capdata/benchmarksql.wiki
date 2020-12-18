@@ -26,7 +26,8 @@ database and issue the CREATE USER and CREATE DATABASE commands.
 psql (9.5.2)
 
 Type "help" for help.
-
+```
+```sql
 postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';
 postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;  
 postgres=# \q  
