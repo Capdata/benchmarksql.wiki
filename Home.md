@@ -21,14 +21,14 @@ For reporting (and also computing values), need to install R with following pack
 As Unix user postgres use the psql shell to connect to the postgres
 database and issue the CREATE USER and CREATE DATABASE commands.
 
-`[postgres#localhost ~] $ psql postgres
-psql (9.5.2)
+`[postgres#localhost ~] $ psql postgres  
+psql (9.5.2)  
 Type "help" for help.`
 
-`postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';
-postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;
-postgres=# \q
-[postgres#localhost ~] $`
+`postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';  
+postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;  
+postgres=# \q  
+[postgres#localhost ~] $`  
 
 # 2. Compile the BenchmarkSQL source code (or use precompiled version in release : [https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar](https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar)) 
 
