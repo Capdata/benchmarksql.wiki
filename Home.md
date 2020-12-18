@@ -4,7 +4,16 @@ Instructions for running BenchmarkSQL on PostgreSQL
 
 # 0. Requirements
 
-    Use of JDK7 is required.
+Use of JDK7 is required.
+If you want to use reporting features you also need R and the following modules :
+For reporting (and also computing values), need to install R with following packages :
+- jsonlite
+- tidyverse
+- lubridate
+- ggplot2
+- hrbrthemes
+- viridis
+- htmlwidgets
 
 
 # 1. Create the benchmarksql user and a database
