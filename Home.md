@@ -21,9 +21,9 @@ For reporting (and also computing values), need to install R with following pack
 As Unix user postgres use the psql shell to connect to the postgres
 database and issue the CREATE USER and CREATE DATABASE commands.
 
-`[postgres#localhost ~] $ psql postgres`
-`psql (9.5.2)`
-`Type "help" for help.`
+`[postgres#localhost ~] $ psql postgres
+psql (9.5.2)
+Type "help" for help.`
 
 `postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';`
 `postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;`
