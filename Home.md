@@ -64,6 +64,7 @@ Total time: 1 second
 
 Change the the run directory, copy the props.pg file and edit
 the copy to match your system setup and desired scaling.
+
 ```
 [wieck@localhost benchmarksql] $ cd run
 
@@ -174,19 +175,23 @@ Change the my_postgres.properties file to the correct scaling
 (number of warehouses and concurrent connections/terminals). Switch
 from using a transaction count to time based:
 
-    `runTxnsPerTerminal=0`
-    `runMins=180`
+```
+runTxnsPerTerminal=0
+runMins=180
+```
 
 Rebuild the database (if needed) by running
 
-`[wieck@localhost run]$ ./runDatabaseDestroy.sh my_postgres.properties`
-`[wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties`
+```
+[wieck@localhost run]$ ./runDatabaseDestroy.sh my_postgres.properties
+[wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties
+```
 
 Then run the benchmark again.
 
 Rinse and repeat.
 
-#7. Result report
+# 7. Result report
 
 BenchmarkSQL collects detailed performance statistics and (if
 configured) OS performance data. The example configuration file
