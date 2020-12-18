@@ -25,36 +25,36 @@ database and issue the CREATE USER and CREATE DATABASE commands.
 psql (9.5.2)
 Type "help" for help.`
 
-`postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';`
-`postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;`
-`postgres=# \q`
-`[postgres#localhost ~] $`
+`postgres=# CREATE USER benchmarksql WITH ENCRYPTED PASSWORD 'changeme';
+postgres=# CREATE DATABASE benchmarksql OWNER benchmarksql;
+postgres=# \q
+[postgres#localhost ~] $`
 
-#2. Compile the BenchmarkSQL source code (or use precompiled version in release : [https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar](https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar)) 
+# 2. Compile the BenchmarkSQL source code (or use precompiled version in release : [https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar](https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar)) 
 
 As your own UNIX user change into the toplevel directory of the
 benchmarksql git repository checkout or the directory that was
 created by unpacking the release tarball/zipfile. Use the ant
 command to compile the code.
 
-`[wieck@localhost ~] $ cd benchmarksql`
-`[wieck@localhost benchmarksql] $ ant`
-`Buildfile: /nas1/home/wieck/benchmarksql.git/build.xml`
+`[wieck@localhost ~] $ cd benchmarksql
+[wieck@localhost benchmarksql] $ ant
+Buildfile: /nas1/home/wieck/benchmarksql.git/build.xml
 
-`init:`
-    `[mkdir] Created dir: /home/wieck/benchmarksql/build`
+init:
+    [mkdir] Created dir: /home/wieck/benchmarksql/build
 
-`compile:`
-    `[javac] Compiling 11 source files to /home/wieck/benchmarksql/build`
+compile:
+    [javac] Compiling 11 source files to /home/wieck/benchmarksql/build
 
-`dist:`
-    `[mkdir] Created dir: /home/wieck/benchmarksql/dist`
-      `[jar] Building jar: /home/wieck/benchmarksql/dist/BenchmarkSQL-5.1.jar`
-`BUILD SUCCESSFUL`
-`Total time: 1 second`
-`[wieck@localhost benchmarksql] $`
+dist:
+    [mkdir] Created dir: /home/wieck/benchmarksql/dist
+      [jar] Building jar: /home/wieck/benchmarksql/dist/BenchmarkSQL-5.1.jar
+BUILD SUCCESSFUL
+Total time: 1 second
+[wieck@localhost benchmarksql] $`
 
-#3. Create the benchmark configuration file
+# 3. Create the benchmark configuration file
 
 Change the the run directory, copy the props.pg file and edit
 the copy to match your system setup and desired scaling.
