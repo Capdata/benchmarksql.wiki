@@ -21,14 +21,14 @@ Instructions for running BenchmarkSQL on PostgreSQL
     `postgres=# \q`
     `[postgres#localhost ~] $`
 
-2. Compile the BenchmarkSQL source code (or use precompiled version in release : https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar) 
+#2. Compile the BenchmarkSQL source code (or use precompiled version in release : [https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar](https://github.com/Capdata/benchmarksql/releases/download/v5.1/BenchmarkSQL-5.1.jar)) 
 
     As your own UNIX user change into the toplevel directory of the
     benchmarksql git repository checkout or the directory that was
     created by unpacking the release tarball/zipfile. Use the ant
     command to compile the code.
 
-`    [wieck@localhost ~] $ cd benchmarksql`
+    `[wieck@localhost ~] $ cd benchmarksql`
     `[wieck@localhost benchmarksql] $ ant`
     `Buildfile: /nas1/home/wieck/benchmarksql.git/build.xml`
 
