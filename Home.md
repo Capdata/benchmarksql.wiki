@@ -28,32 +28,32 @@ Instructions for running BenchmarkSQL on PostgreSQL
     created by unpacking the release tarball/zipfile. Use the ant
     command to compile the code.
 
-    [wieck@localhost ~] $ cd benchmarksql
-    [wieck@localhost benchmarksql] $ ant
-    Buildfile: /nas1/home/wieck/benchmarksql.git/build.xml
+`    [wieck@localhost ~] $ cd benchmarksql`
+    `[wieck@localhost benchmarksql] $ ant`
+    `Buildfile: /nas1/home/wieck/benchmarksql.git/build.xml`
 
-    init:
-        [mkdir] Created dir: /home/wieck/benchmarksql/build
+    `init:`
+        `[mkdir] Created dir: /home/wieck/benchmarksql/build`
 
-    compile:
-        [javac] Compiling 11 source files to /home/wieck/benchmarksql/build
+    `compile:`
+        `[javac] Compiling 11 source files to /home/wieck/benchmarksql/build`
 
-    dist:
-        [mkdir] Created dir: /home/wieck/benchmarksql/dist
-          [jar] Building jar: /home/wieck/benchmarksql/dist/BenchmarkSQL-5.1.jar
-    BUILD SUCCESSFUL
-    Total time: 1 second
-    [wieck@localhost benchmarksql] $
+    `dist:`
+        `[mkdir] Created dir: /home/wieck/benchmarksql/dist`
+          `[jar] Building jar: /home/wieck/benchmarksql/dist/BenchmarkSQL-5.1.jar`
+    `BUILD SUCCESSFUL`
+    `Total time: 1 second`
+    `[wieck@localhost benchmarksql] $`
 
-3. Create the benchmark configuration file
+#3. Create the benchmark configuration file
 
     Change the the run directory, copy the props.pg file and edit
     the copy to match your system setup and desired scaling.
 
-    [wieck@localhost benchmarksql] $ cd run
-    [wieck@localhost run] $ cp props.pg my_postgres.properties
-    [wieck@localhost run] $ vi my_postgres.properties
-    [wieck@localhost run] $
+    `[wieck@localhost benchmarksql] $ cd run`
+    `[wieck@localhost run] $ cp props.pg my_postgres.properties`
+    `[wieck@localhost run] $ vi my_postgres.properties`
+    `[wieck@localhost run] $`
 
     Note that the provided example configuration is meant to test
     the functionality of your setup. That benchmarksql can connect
@@ -81,88 +81,88 @@ Instructions for running BenchmarkSQL on PostgreSQL
     threads and 64-512GBi, of RAM we are talking about thousands of
     warehouses and hundreds of concurrent database connections.
 
-4. Build the schema and initial database load
+#4. Build the schema and initial database load
 
     Execute the runDatabaseBuild.sh script with your configuration file.
 
-    [wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties
-    # ------------------------------------------------------------
-    # Loading SQL file ./sql.common/tableCreates.sql
-    # ------------------------------------------------------------
-    create table bmsql_config (
-    cfg_name    varchar(30) primary key,
-    cfg_value   varchar(50)
-    );
-    create table bmsql_warehouse (
-    w_id        integer   not null,
-    w_ytd       decimal(12,2),
-    [...]
-    Starting BenchmarkSQL LoadData
+    `[wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties`
+    `# ------------------------------------------------------------`
+    `# Loading SQL file ./sql.common/tableCreates.sql`
+    `# ------------------------------------------------------------`
+    `create table bmsql_config (`
+    `cfg_name    varchar(30) primary key,`
+    `cfg_value   varchar(50)`
+    `);`
+    `create table bmsql_warehouse (`
+    `w_id        integer   not null,`
+    `w_ytd       decimal(12,2),`
+    `[...]`
+    `Starting BenchmarkSQL LoadData`
 
-    driver=org.postgresql.Driver
-    conn=jdbc:postgresql://localhost:5432/benchmarksql
-    user=benchmarksql
-    password=***********
-    warehouses=30
-    loadWorkers=10
-    fileLocation (not defined)
-    csvNullValue (not defined - using default 'NULL')
+    `driver=org.postgresql.Driver`
+    `conn=jdbc:postgresql://localhost:5432/benchmarksql`
+    `user=benchmarksql`
+    `password=***********`
+    `warehouses=30`
+    `loadWorkers=10`
+    `fileLocation (not defined)`
+    `csvNullValue (not defined - using default 'NULL')`
 
-    Worker 000: Loading ITEM
-    Worker 001: Loading Warehouse      1
-    Worker 002: Loading Warehouse      2
-    Worker 003: Loading Warehouse      3
-    [...]
-    Worker 000: Loading Warehouse     30 done
-    Worker 008: Loading Warehouse     29 done
-    # ------------------------------------------------------------
-    # Loading SQL file ./sql.common/indexCreates.sql
-    # ------------------------------------------------------------
-    alter table bmsql_warehouse add constraint bmsql_warehouse_pkey
-    primary key (w_id);
-    alter table bmsql_district add constraint bmsql_district_pkey
-    primary key (d_w_id, d_id);
-    [...]
-    vacuum analyze;
-    [wieck@localhost run]$
+    `Worker 000: Loading ITEM`
+    `Worker 001: Loading Warehouse      1`
+    `Worker 002: Loading Warehouse      2`
+    `Worker 003: Loading Warehouse      3`
+    `[...]`
+    `Worker 000: Loading Warehouse     30 done`
+    `Worker 008: Loading Warehouse     29 done`
+    `# ------------------------------------------------------------`
+    `# Loading SQL file ./sql.common/indexCreates.sql`
+    `# ------------------------------------------------------------`
+    `alter table bmsql_warehouse add constraint bmsql_warehouse_pkey`
+    `primary key (w_id);`
+    `alter table bmsql_district add constraint bmsql_district_pkey`
+    `primary key (d_w_id, d_id);`
+    `[...]`
+    `vacuum analyze;`
+    `[wieck@localhost run]$`
 
-5. Run the configured benchmark
+#5. Run the configured benchmark
 
-    [wieck@localhost run]$ ./runBenchmark.sh my_postgres.properties
+    `[wieck@localhost run]$ ./runBenchmark.sh my_postgres.properties`
 
     The benchmark should run for the number of configured concurrent
     connections (terminals) and the duration or number of transactions.
 
     The end result of the benchmark will be reported like this:
 
-    01:58:09,081 [Thread-1] INFO   jTPCC : Term-00,
-    01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Measured tpmC (NewOrders) = 179.55
-    01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Measured tpmTOTAL = 329.17
-    01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Session Start     = 2016-05-25 01:58:07
-    01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Session End       = 2016-05-25 01:58:09
-    01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Transaction Count = 10
+    `01:58:09,081 [Thread-1] INFO   jTPCC : Term-00,`
+    `01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Measured tpmC (NewOrders) = 179.55`
+    `01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Measured tpmTOTAL = 329.17`
+    `01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Session Start     = 2016-05-25 01:58:07`
+    `01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Session End       = 2016-05-25 01:58:09`
+    `01:58:09,082 [Thread-1] INFO   jTPCC : Term-00, Transaction Count = 10`
 
     At this point you have a working setup.
 
-6. Scale the benchmark configuration.
+#6. Scale the benchmark configuration.
 
     Change the my_postgres.properties file to the correct scaling
     (number of warehouses and concurrent connections/terminals). Switch
     from using a transaction count to time based:
 
-        runTxnsPerTerminal=0
-        runMins=180
+        `runTxnsPerTerminal=0`
+        `runMins=180`
 
     Rebuild the database (if needed) by running
 
-    [wieck@localhost run]$ ./runDatabaseDestroy.sh my_postgres.properties
-    [wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties
+    `[wieck@localhost run]$ ./runDatabaseDestroy.sh my_postgres.properties`
+    `[wieck@localhost run]$ ./runDatabaseBuild.sh my_postgres.properties`
 
     Then run the benchmark again.
 
     Rinse and repeat.
 
-7. Result report
+#7. Result report
 
     BenchmarkSQL collects detailed performance statistics and (if
     configured) OS performance data. The example configuration file
